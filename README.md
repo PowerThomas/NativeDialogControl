@@ -1,6 +1,12 @@
 # Native Dialog Control
 ![Native Dialog Control](/images/Native%20Dialog%20Control.png)
 
+> [!NOTE]
+> **This control will be deprecated.** It keeps working, but gets no new features.
+>
+> - **Confirmation dialogs:** use [`Confirm`](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-confirm) in Power Fx instead.
+> - **Alert and error dialogs:** these are planned for a new set of controls, Model-Driven Toolkit. Until then, keep using this control. A migration guide will follow here.
+
 ## Description
 Native Dialog Control is a Power Apps PCF control designed specifically for Custom Pages in Model-driven apps. By leveraging the Navigation API, it enables the use of native model-driven dialogs to enhance user interaction. Currently, the following dialog types are supported:
 - Alert
