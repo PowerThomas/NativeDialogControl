@@ -2,10 +2,67 @@
 ![Native Dialog Control](/images/Native%20Dialog%20Control.png)
 
 > [!NOTE]
-> **This control will be deprecated.** It keeps working, but gets no new features.
+> **This control will be deprecated.** It keeps working, but gets no new features. Everything it does is now possible in another way:
 >
-> - **Confirmation dialogs:** use [`Confirm`](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-confirm) in Power Fx instead.
-> - **Alert and error dialogs:** these are planned for a new set of controls, Model-Driven Toolkit. Until then, keep using this control. A migration guide will follow here.
+> - **Confirm dialog:** use [`Confirm`](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-confirm) in Power Fx. You need no control for it.
+> - **Alert and error dialog:** use [Message Dialog](https://powerthomas.com/model-driven-toolkit/custom-page-controls/#message-dialog) of the Model-Driven Toolkit.
+>
+> See [Move to the new way](#move-to-the-new-way).
+
+## Move to the new way
+
+You can move one dialog at a time. Your existing dialogs keep working in the meantime.
+
+### Confirm dialog
+
+Replace the control with one formula on the button. The answer comes back at once, so you need no variable and no `OnChange`:
+
+```powerfx
+If(
+    Confirm(
+        "This cannot be undone.",
+        { Title: "Delete this order?", ConfirmButton: "Delete", CancelButton: "Keep" }
+    ),
+    Remove(Orders, galOrders.Selected)
+)
+```
+
+| Native Dialog Control                | `Confirm`                                 |
+| ------------------------------------ | ----------------------------------------- |
+| `Text`                               | The first argument                        |
+| `Title`, `Subtitle`                  | `Title`, `Subtitle`                       |
+| `Confirm Button Label`               | `ConfirmButton`                           |
+| `Cancel Button Label`                | `CancelButton`                            |
+| `Self.eventValue = "confirm"`        | `Confirm` gives `true`                    |
+| `Dialog Height`, `Dialog Width`      | Not available                             |
+
+### Alert and error dialog
+
+1. Import [Custom Page Controls](https://powerthomas.com/model-driven-toolkit/custom-page-controls/) 2.3.0 or newer.
+2. Open your custom page. Select **Add (+)** > **Get more components** > **Code** and import **Message Dialog**.
+3. Add the control to the screen and fill in the properties, see the table.
+4. Open it from a button. You do not have to close it yourself:
+
+   ```powerfx
+   UpdateContext({ ctxMessage: Text(GUID()) })
+   ```
+
+5. Remove the old control and its variable.
+
+| Native Dialog Control                       | Message Dialog                                                        |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| `Dialog Type` Alert Dialog                  | `DialogType` Message                                                  |
+| `Dialog Type` Error Dialog                  | `DialogType` Error                                                    |
+| `Text`                                      | `Message`                                                             |
+| `Confirm Button Label`                      | `ButtonText`, only for a message                                      |
+| `Dialog Width`                              | `DialogWidth`, only for a message                                     |
+| `Dialog Height`                             | Not needed: the height follows the text                               |
+| `Visible` with a true/false variable        | `RequestId` with a new value, as in step 4. Leave `Visible` on true   |
+| `OnChange`, with `Self.eventValue = "close"` | `OnCompleted`                                                        |
+
+Message Dialog can also show a title above a message, and technical details with an error. See the [guide](https://powerthomas.com/model-driven-toolkit/custom-page-controls/#message-dialog).
+
+Does no page use Native Dialog Control anymore? Then you can delete its solution.
 
 ## Description
 Native Dialog Control is a Power Apps PCF control designed specifically for Custom Pages in Model-driven apps. By leveraging the Navigation API, it enables the use of native model-driven dialogs to enhance user interaction. Currently, the following dialog types are supported:
