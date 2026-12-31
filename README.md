@@ -7,6 +7,8 @@
 > - **Confirm dialog:** use [`Confirm`](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-confirm) in Power Fx. You need no control for it.
 > - **Alert and error dialog:** use [Message Dialog](https://powerthomas.com/model-driven-toolkit/custom-page-controls/#message-dialog) of the Model-Driven Toolkit.
 >
+> This repository will be archived around **April 1, 2027**. After that you can still download the control, but questions and changes are no longer possible here.
+>
 > See [Move to the new way](#move-to-the-new-way).
 
 ## Move to the new way
